@@ -17,6 +17,10 @@ async function cargarCategorias() {
         for (const categoria of categorias) {
             selectCategoria.appendChild(new Option(categoria.nombre, categoria.id));
         }
+        // Al volver atrás el navegador conserva los demás campos, pero no esta lista dinámica
+        if (performance.getEntriesByType("navigation")[0]?.type === "back_forward") {
+            selectCategoria.value = sessionStorage.getItem("categoria") ?? "";
+        }
     } catch (error) {
         botonGuardar.disabled = botonSeguir.disabled = true; // sin categorías no se puede guardar
         mostrarToast(error.message, "danger");
@@ -54,6 +58,7 @@ formulario.addEventListener("submit", async (evento) => {
         return;
     }
     if (evento.submitter !== botonSeguir) {
+        sessionStorage.setItem("categoria", selectCategoria.value);
         return; // el navegador envía el POST a BienServlet, que valida otra vez y redirige
     }
     evento.preventDefault(); // con fetch no se recarga la página
