@@ -1,12 +1,22 @@
 // Autor: Jesus Yair Mediavilla Sosa
 // Fecha: 06/12/2026
-// Archivo: api.js -> funciones de acceso a la API (json-server) con fetch y async/await
+// Archivo: api.js -> funciones de acceso a la API (BienApiServlet) con fetch y async/await
 
-// Dirección donde corre json-server
-const URL_API = "http://localhost:3000";
+// API de los Servlets en Tomcat (en el Momento 1 era json-server en el puerto 3000)
+const URL_API = "/inventario/api";
 
 // Tiempo máximo de espera por petición (si el servidor no responde, se cancela)
 const TIEMPO_MAXIMO_MS = 5000;
+
+// Obtiene el mensaje del servidor ({mensaje, errores}); si no es JSON, usa el código HTTP
+async function leerMensajeError(respuesta) {
+    try {
+        const cuerpo = await respuesta.json();
+        return [cuerpo.mensaje, ...Object.values(cuerpo.errores ?? {})].join(" ");
+    } catch {
+        return "El servidor respondió con el error HTTP " + respuesta.status + ".";
+    }
+}
 
 // Función base: hace la petición, controla el tiempo de espera y traduce los errores
 async function pedir(ruta, opciones = {}) {
@@ -18,7 +28,10 @@ async function pedir(ruta, opciones = {}) {
 
         // fetch solo rechaza la promesa si no hay red; los errores 404/500 se revisan aquí
         if (!respuesta.ok) {
-            throw new Error("El servidor respondió con el error HTTP " + respuesta.status + ".");
+            throw new Error(await leerMensajeError(respuesta));
+        }
+        if (respuesta.status === 204) {
+            return null; // DELETE responde sin cuerpo
         }
         return await respuesta.json();
     } catch (error) {
@@ -28,7 +41,7 @@ async function pedir(ruta, opciones = {}) {
             throw new Error("El servidor tardó demasiado en responder.");
         }
         if (error instanceof TypeError) {
-            throw new Error("No se pudo conectar con el servidor. Verifique que json-server esté encendido.");
+            throw new Error("No se pudo conectar con el servidor. Verifique que Tomcat esté encendido.");
         }
         if (error instanceof SyntaxError) {
             throw new Error("El servidor devolvió una respuesta que no es JSON válido.");

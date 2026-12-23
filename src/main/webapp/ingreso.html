@@ -3,7 +3,7 @@
 <head>
     <!-- Autor: Jesus Yair Mediavilla Sosa -->
     <!-- Fecha: 06/12/2026 -->
-    <!-- Formulario de recepción: se guarda con fetch POST en json-server, sin recargar -->
+    <!-- Formulario de recepción: se envía por POST a BienServlet o con fetch a la API -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registrar Ingreso - Inventario FDF</title>
@@ -44,7 +44,7 @@
             <p class="text-secondary">Complete los datos del bien recibido. Todos los campos son obligatorios, excepto las observaciones.</p>
 
             <!-- novalidate: la validación la controla ingreso.js con la API de validación de HTML5 -->
-            <form id="formulario-ingreso" novalidate>
+            <form id="formulario-ingreso" method="post" action="/inventario/bienes" novalidate>
 
                 <fieldset class="mb-4">
                     <legend>Datos del bien</legend>
@@ -63,7 +63,7 @@
                         </div>
                         <div class="col-12 col-md-6">
                             <label for="categoria" class="form-label">Categoría</label>
-                            <select id="categoria" name="categoria" class="form-select" required>
+                            <select id="categoria" name="categoriaId" class="form-select" required>
                                 <option value="">Seleccione una categoría</option>
                                 <!-- las categorías se cargan desde la API -->
                             </select>
@@ -144,6 +144,7 @@
 
                 <div class="d-grid gap-2 d-sm-flex">
                     <button type="submit" id="boton-guardar" class="btn btn-primary px-4">Guardar ingreso</button>
+                    <button type="submit" id="boton-seguir" class="btn btn-outline-primary px-4">Guardar y registrar otro</button>
                     <button type="reset" class="btn btn-outline-primary px-4">Limpiar</button>
                 </div>
             </form>

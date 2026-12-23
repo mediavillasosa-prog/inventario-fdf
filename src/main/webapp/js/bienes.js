@@ -95,7 +95,7 @@ function mostrarResultado(bienes) {
     }
 }
 
-// Filtros actuales para enviarlos a la API (q = búsqueda de texto de json-server)
+// Filtros actuales para enviarlos a la API (q = búsqueda por nombre o código)
 function filtrosActuales() {
     return { q: buscador.value.trim(), categoriaId: filtroCategoria.value };
 }
