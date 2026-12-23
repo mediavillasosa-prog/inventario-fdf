@@ -1,7 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%-- Autor: Jesus Yair Mediavilla Sosa | Fecha: 22/12/2026 --%>
-<%-- Vista: listado generado en el servidor. c:out escapa los datos del usuario --%>
 <!DOCTYPE html>
 <html lang="es">
 <head>

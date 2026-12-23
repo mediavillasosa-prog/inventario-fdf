@@ -1,6 +1,6 @@
 HTTP/1.1 200 
 Content-Type: application/json;charset=UTF-8
 Content-Length: 348
-Date: Wed, 23 Dec 2026 01:35:48 GMT
+Date: Wed, 23 Dec 2026 03:02:05 GMT
 
-{"totalBienes":16,"totalUnidades":740,"categorias":[{"categoria":"Alimentos","bienes":6,"unidades":260},{"categoria":"Vestimenta","bienes":3,"unidades":115},{"categoria":"Hogar","bienes":2,"unidades":60},{"categoria":"Útiles escolares","bienes":2,"unidades":125},{"categoria":"Higiene","bienes":3,"unidades":180}],"generado":"22/12/2026 20:35:48"}
+{"totalBienes":16,"totalUnidades":740,"categorias":[{"categoria":"Alimentos","bienes":6,"unidades":260},{"categoria":"Vestimenta","bienes":3,"unidades":115},{"categoria":"Hogar","bienes":2,"unidades":60},{"categoria":"Útiles escolares","bienes":2,"unidades":125},{"categoria":"Higiene","bienes":3,"unidades":180}],"generado":"22/12/2026 22:02:05"}

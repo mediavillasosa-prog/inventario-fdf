@@ -1,11 +1,9 @@
 HTTP/1.1 400 
-Set-Cookie: JSESSIONID=5B63F90413BB3587EDE38B3DAF8E27BA; Path=/inventario; HttpOnly
+Set-Cookie: JSESSIONID=E8B4D72422D295F3B0BB0F9C8C60D438; Path=/inventario; HttpOnly
 Content-Type: text/html;charset=UTF-8
-Content-Length: 2799
-Date: Wed, 23 Dec 2026 01:35:49 GMT
+Content-Length: 2784
+Date: Wed, 23 Dec 2026 03:02:06 GMT
 Connection: close
-
-
 
 
 
@@ -60,7 +58,6 @@ Connection: close
                     
                 </ul>
             </div>
-            
             <button type="button" class="btn btn-primary" onclick="history.back()">Volver al formulario</button>
         </div>
     </main>

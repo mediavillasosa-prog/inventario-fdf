@@ -1,12 +1,10 @@
 HTTP/1.1 400 
 Content-Type: text/html
-Content-Length: 916
-Date: Wed, 23 Dec 2026 01:35:47 GMT
+Content-Length: 767
+Date: Wed, 23 Dec 2026 03:02:04 GMT
 Connection: close
 
 <!DOCTYPE html>
-<!-- Autor: Jesus Yair Mediavilla Sosa | Fecha: 22/12/2026 -->
-<!-- Página de error 400. Usa rutas absolutas porque se muestra en cualquier URL -->
 <html lang="es">
 <head>
     <meta charset="UTF-8">

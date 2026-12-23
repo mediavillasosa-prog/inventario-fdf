@@ -1,11 +1,9 @@
 HTTP/1.1 404 
 Content-Type: text/html
-Content-Length: 915
-Date: Wed, 23 Dec 2026 01:35:52 GMT
+Content-Length: 766
+Date: Wed, 23 Dec 2026 03:02:09 GMT
 
 <!DOCTYPE html>
-<!-- Autor: Jesus Yair Mediavilla Sosa | Fecha: 22/12/2026 -->
-<!-- Página de error 404. Usa rutas absolutas porque se muestra en cualquier URL -->
 <html lang="es">
 <head>
     <meta charset="UTF-8">

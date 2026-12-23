@@ -1,13 +1,6 @@
-// Autor: Jesus Yair Mediavilla Sosa
-// Fecha: 22/12/2026
 package ec.edu.uti.inventario.modelo;
 
-/**
- * Bien donado a la fundación. Es inmutable: varios hilos pueden leerlo sin riesgo,
- * y para modificarlo se crea otro objeto.
- */
 public class Bien {
-
     private final long id;
     private final String codigo;
     private final String nombre;
@@ -15,7 +8,7 @@ public class Bien {
     private final int cantidad;
     private final String unidad;
     private final String estado;
-    private final String fecha;          // fecha de recepción en formato AAAA-MM-DD
+    private final String fecha;
     private final String donante;
     private final String correo;
     private final String telefono;
@@ -37,7 +30,6 @@ public class Bien {
         this.observaciones = observaciones;
     }
 
-    /** Copia del bien con el id asignado por el repositorio. */
     public Bien conId(long nuevoId) {
         return new Bien(nuevoId, codigo, nombre, categoriaId, cantidad, unidad, estado,
                 fecha, donante, correo, telefono, observaciones);

@@ -1,9 +1,4 @@
 #!/usr/bin/env bash
-# Autor: Jesus Yair Mediavilla Sosa
-# Fecha: 22/12/2026
-# Casos de prueba con curl. Requiere Tomcat recién iniciado (los datos están en memoria)
-# y la opción -Dinventario.pruebas=true para el caso del error 500.
-# Uso: bash pruebas/casos.sh      Guarda cada respuesta en pruebas/evidencias/
 cd "$(dirname "$0")" || exit 1
 URL=http://localhost:8080/inventario
 mkdir -p evidencias
@@ -11,7 +6,6 @@ printf 'N\tTipo\tCaso\tEsperado\tObtenido\tResultado\n' > evidencias/resultados.
 n=0; fallos=0
 HOY=$(TZ=ECT5 date +%F); MANANA=$(TZ=ECT5 date -d tomorrow +%F)
 
-# caso TIPO DESCRIPCION ESTADO TEXTO_ESPERADO TEXTO_PROHIBIDO argumentos_de_curl...
 caso() {
     local tipo=$1 nombre=$2 estado=$3 si=$4 no=$5; shift 5
     n=$((n + 1)); local id; id=$(printf '%02d' $n); local archivo=evidencias/caso_$id.txt
@@ -24,7 +18,6 @@ caso() {
     [ $ok = CUMPLE ] || fallos=$((fallos + 1))
     printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$id" "$tipo" "$nombre" "$estado" "$real" "$ok" | tee -a evidencias/resultados.tsv
 }
-# Crea el JSON de un bien: codigo nombre cantidad fecha (en archivo, para conservar UTF-8)
 bien() {
     printf '{"codigo":"%s","nombre":"%s","categoriaId":1,"cantidad":%s,"unidad":"Cajas","estado":"Nuevo","fecha":"%s","donante":"María Muñoz","correo":"maria@ejemplo.com","telefono":"0991234567"}' "$@" > cuerpo.tmp
 }

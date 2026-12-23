@@ -1,5 +1,3 @@
-// Autor: Jesus Yair Mediavilla Sosa
-// Fecha: 22/12/2026
 package ec.edu.uti.inventario.web;
 
 import ec.edu.uti.inventario.util.Html;
@@ -11,13 +9,10 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-/** Primer Servlet dinámico: saluda por nombre y muestra la fecha del servidor. */
 @WebServlet("/bienvenida")
 public class BienvenidaServlet extends HttpServlet {
-
     private static final int LARGO_MAXIMO = 60;
 
-    /** GET /bienvenida?nombre=...  Sin nombre saluda a "visitante". */
     @Override
     protected void doGet(HttpServletRequest peticion, HttpServletResponse respuesta) throws IOException {
         String nombre = peticion.getParameter("nombre");
@@ -26,7 +21,6 @@ public class BienvenidaServlet extends HttpServlet {
         }
         nombre = nombre.strip();
 
-        // Un nombre demasiado largo es un error del cliente: 400
         if (nombre.length() > LARGO_MAXIMO) {
             respuesta.sendError(HttpServletResponse.SC_BAD_REQUEST,
                     "El nombre no puede superar " + LARGO_MAXIMO + " caracteres.");
@@ -34,7 +28,6 @@ public class BienvenidaServlet extends HttpServlet {
         }
 
         respuesta.setContentType("text/html;charset=UTF-8");
-        // El parámetro se escapa antes de escribirlo en la página
         respuesta.getWriter().printf("""
                 <!DOCTYPE html>
                 <html lang="es">

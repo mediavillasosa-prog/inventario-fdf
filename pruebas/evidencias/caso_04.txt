@@ -1,7 +1,7 @@
 HTTP/1.1 200 
 Content-Type: text/html;charset=UTF-8
 Content-Length: 798
-Date: Wed, 23 Dec 2026 01:35:47 GMT
+Date: Wed, 23 Dec 2026 03:02:04 GMT
 
 <!DOCTYPE html>
 <html lang="es">
@@ -18,7 +18,7 @@ Date: Wed, 23 Dec 2026 01:35:47 GMT
             <h1>¡Hola, &lt;script&gt;alert(1)&lt;/script&gt;!</h1>
             <p class="lead mb-0">Bienvenido al inventario de la Fundación Familia de Familias.</p>
         </section>
-        <p>Fecha del servidor: <strong>22/12/2026 20:35:47</strong></p>
+        <p>Fecha del servidor: <strong>22/12/2026 22:02:04</strong></p>
         <a class="btn btn-primary" href="index.html">Ir al panel</a>
     </main>
 </body>

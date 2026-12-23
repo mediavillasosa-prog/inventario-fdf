@@ -1,5 +1,3 @@
-// Autor: Jesus Yair Mediavilla Sosa
-// Fecha: 22/12/2026
 package ec.edu.uti.inventario.servicio;
 
 import ec.edu.uti.inventario.modelo.Bien;
@@ -14,12 +12,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-/**
- * Reglas de validación del servidor. El formulario HTML y la API JSON usan las mismas,
- * porque la validación del navegador se puede omitir (por ejemplo, con curl).
- */
 public class ValidadorBien {
-
     public static final int CANTIDAD_MINIMA = 1;
     public static final int CANTIDAD_MAXIMA = 1000;
 
@@ -30,14 +23,12 @@ public class ValidadorBien {
     private static final List<String> UNIDADES = List.of("Unidades", "Kilogramos", "Litros", "Cajas");
     private static final List<String> ESTADOS = List.of("Nuevo", "Buen estado");
 
-    /** Resultado: errores por campo y, si no hay ninguno, el bien listo para guardar. */
     public record Resultado(Map<String, String> errores, Bien bien) {
         public boolean esValido() {
             return errores.isEmpty();
         }
     }
 
-    /** Valida los datos recibidos como texto, sin importar si vienen del formulario o de JSON. */
     public Resultado validar(Map<String, String> datos) {
         Map<String, String> errores = new LinkedHashMap<>();
 
@@ -99,25 +90,21 @@ public class ValidadorBien {
                 fecha, donante, correo, telefono, observaciones));
     }
 
-    /** Devuelve el valor sin espacios sobrantes; si falta, texto vacío. */
     private static String texto(Map<String, String> datos, String campo) {
         String valor = datos.get(campo);
         return valor == null ? "" : valor.strip();
     }
 
-    /** Convierte a entero; devuelve null si no lo es (evita la excepción NumberFormatException). */
     private static Integer entero(String valor) {
         return ENTERO.matcher(valor).matches() ? Integer.valueOf(valor) : null;
     }
 
-    /** Comprueba el largo mínimo y máximo de un texto. */
     private static void validarLargo(Map<String, String> errores, String campo, String valor, int minimo, int maximo) {
         if (valor.length() < minimo || valor.length() > maximo) {
             errores.put(campo, "Debe tener entre " + minimo + " y " + maximo + " caracteres.");
         }
     }
 
-    /** La fecha debe existir en el calendario y no puede ser futura. */
     private static void validarFecha(Map<String, String> errores, String fecha) {
         try {
             if (LocalDate.parse(fecha).isAfter(Reloj.hoy())) {

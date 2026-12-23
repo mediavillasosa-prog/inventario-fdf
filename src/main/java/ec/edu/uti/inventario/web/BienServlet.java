@@ -1,5 +1,3 @@
-// Autor: Jesus Yair Mediavilla Sosa
-// Fecha: 22/12/2026
 package ec.edu.uti.inventario.web;
 
 import ec.edu.uti.inventario.modelo.Bien;
@@ -20,20 +18,16 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-/** Controlador del formulario HTML: listado (GET) y registro (POST). Las vistas son JSP. */
 @WebServlet("/bienes")
 public class BienServlet extends HttpServlet {
-
     private static final String AVISO = "aviso";
 
     private final RepositorioBienes repositorio = RepositorioBienes.getInstancia();
     private final ValidadorBien validador = new ValidadorBien();
 
-    /** GET /bienes: muestra el listado y, una sola vez, el aviso del último registro. */
     @Override
     protected void doGet(HttpServletRequest peticion, HttpServletResponse respuesta)
             throws ServletException, IOException {
-        // getSession(false) no crea una sesión solo por mirar la lista
         HttpSession sesion = peticion.getSession(false);
         if (sesion != null) {
             peticion.setAttribute(AVISO, sesion.getAttribute(AVISO));
@@ -46,7 +40,6 @@ public class BienServlet extends HttpServlet {
         peticion.getRequestDispatcher("/WEB-INF/vistas/bienes.jsp").forward(peticion, respuesta);
     }
 
-    /** POST /bienes: valida, guarda y redirige (patrón Post/Redirect/Get). */
     @Override
     protected void doPost(HttpServletRequest peticion, HttpServletResponse respuesta)
             throws ServletException, IOException {
@@ -62,7 +55,6 @@ public class BienServlet extends HttpServlet {
             Bien guardado = repositorio.agregar(resultado.bien());
             peticion.getSession().setAttribute(AVISO,
                     "Se registró " + guardado.getCodigo() + " - " + guardado.getNombre() + ".");
-            // 303: el navegador pide la lista con GET, así recargar no repite el registro
             respuesta.setStatus(HttpServletResponse.SC_SEE_OTHER);
             respuesta.setHeader("Location", peticion.getContextPath() + "/bienes");
         } catch (CodigoDuplicadoException error) {
@@ -70,7 +62,6 @@ public class BienServlet extends HttpServlet {
         }
     }
 
-    /** Muestra la vista de errores con el código HTTP que corresponde. */
     private void mostrarErrores(HttpServletRequest peticion, HttpServletResponse respuesta, int estado,
                                 Map<String, String> errores) throws ServletException, IOException {
         respuesta.setStatus(estado);

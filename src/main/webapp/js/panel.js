@@ -1,8 +1,3 @@
-// Autor: Jesus Yair Mediavilla Sosa
-// Fecha: 22/12/2026
-// Archivo: panel.js -> muestra en el inicio el resumen que devuelve ResumenServlet
-
-// Pide el resumen y llena la tabla; si falla, muestra el motivo en el mismo lugar
 async function cargarResumen() {
     const total = document.getElementById("resumen-total");
     try {
@@ -11,7 +6,7 @@ async function cargarResumen() {
             const fila = document.createElement("tr");
             for (const valor of [categoria.categoria, categoria.bienes, categoria.unidades]) {
                 const celda = document.createElement("td");
-                celda.textContent = valor; // textContent evita inyección de HTML
+                celda.textContent = valor;
                 fila.appendChild(celda);
             }
             return fila;

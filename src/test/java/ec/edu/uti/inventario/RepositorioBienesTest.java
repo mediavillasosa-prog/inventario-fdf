@@ -1,5 +1,3 @@
-// Autor: Jesus Yair Mediavilla Sosa
-// Fecha: 22/12/2026
 package ec.edu.uti.inventario;
 
 import ec.edu.uti.inventario.modelo.Bien;
@@ -18,9 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Pruebas del almacén en memoria, incluido el acceso simultáneo. */
 class RepositorioBienesTest {
-
     private final RepositorioBienes repositorio = new RepositorioBienes();
 
     private static Bien bien(String codigo) {

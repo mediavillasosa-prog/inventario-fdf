@@ -1,7 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%-- Autor: Jesus Yair Mediavilla Sosa | Fecha: 22/12/2026 --%>
-<%-- Vista: errores de validación del servidor (400) o código repetido (409) --%>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -35,7 +33,6 @@
                     </c:forEach>
                 </ul>
             </div>
-            <%-- Volver atrás conserva lo que la persona ya había escrito --%>
             <button type="button" class="btn btn-primary" onclick="history.back()">Volver al formulario</button>
         </div>
     </main>

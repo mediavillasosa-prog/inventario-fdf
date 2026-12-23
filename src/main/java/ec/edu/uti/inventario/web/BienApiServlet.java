@@ -1,5 +1,3 @@
-// Autor: Jesus Yair Mediavilla Sosa
-// Fecha: 22/12/2026
 package ec.edu.uti.inventario.web;
 
 import com.google.gson.JsonParseException;
@@ -20,16 +18,13 @@ import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/** API REST de bienes en JSON: /api/bienes y /api/bienes/{id}. */
 @WebServlet("/api/bienes/*")
 public class BienApiServlet extends HttpServlet {
-
     private static final Logger REGISTRO = Logger.getLogger(BienApiServlet.class.getName());
 
     private final RepositorioBienes repositorio = RepositorioBienes.getInstancia();
     private final ValidadorBien validador = new ValidadorBien();
 
-    /** Error previsto de la petición; service() lo convierte en respuesta JSON. */
     private static class ErrorApi extends RuntimeException {
         private final int estado;
         private final transient Map<String, String> errores;
@@ -45,7 +40,6 @@ public class BienApiServlet extends HttpServlet {
         }
     }
 
-    /** Punto único de manejo de errores: el detalle va al registro, nunca al cliente. */
     @Override
     protected void service(HttpServletRequest peticion, HttpServletResponse respuesta)
             throws ServletException, IOException {
@@ -62,7 +56,6 @@ public class BienApiServlet extends HttpServlet {
         }
     }
 
-    /** GET: lista (con filtros q, categoriaId y codigo) o detalle por id. */
     @Override
     protected void doGet(HttpServletRequest peticion, HttpServletResponse respuesta) throws IOException {
         if (esColeccion(peticion)) {
@@ -74,7 +67,6 @@ public class BienApiServlet extends HttpServlet {
         }
     }
 
-    /** POST /api/bienes: crea un bien y responde 201 con la cabecera Location. */
     @Override
     protected void doPost(HttpServletRequest peticion, HttpServletResponse respuesta) throws IOException {
         if (!esColeccion(peticion)) {
@@ -86,7 +78,6 @@ public class BienApiServlet extends HttpServlet {
         Json.escribir(respuesta, HttpServletResponse.SC_CREATED, guardado);
     }
 
-    /** PUT /api/bienes/{id}: reemplaza todos los datos del bien. */
     @Override
     protected void doPut(HttpServletRequest peticion, HttpServletResponse respuesta) throws IOException {
         long id = exigirId(peticion);
@@ -94,7 +85,6 @@ public class BienApiServlet extends HttpServlet {
                 exigir(repositorio.actualizar(id, leerBien(peticion)), id));
     }
 
-    /** DELETE /api/bienes/{id}: elimina y responde 204, sin cuerpo. */
     @Override
     protected void doDelete(HttpServletRequest peticion, HttpServletResponse respuesta) {
         long id = exigirId(peticion);
@@ -104,13 +94,11 @@ public class BienApiServlet extends HttpServlet {
         respuesta.setStatus(HttpServletResponse.SC_NO_CONTENT);
     }
 
-    /** Indica si la ruta es /api/bienes, sin id. */
     private static boolean esColeccion(HttpServletRequest peticion) {
         String ruta = peticion.getPathInfo();
         return ruta == null || ruta.equals("/");
     }
 
-    /** PUT y DELETE necesitan un id en la ruta. */
     private static long exigirId(HttpServletRequest peticion) {
         if (esColeccion(peticion)) {
             throw new ErrorApi(HttpServletResponse.SC_BAD_REQUEST, "Indique el id del bien en la ruta.");
@@ -118,7 +106,6 @@ public class BienApiServlet extends HttpServlet {
         return leerId(peticion);
     }
 
-    /** Obtiene el id numérico de la ruta /{id}. */
     private static long leerId(HttpServletRequest peticion) {
         try {
             return Long.parseLong(peticion.getPathInfo().substring(1));
@@ -127,7 +114,6 @@ public class BienApiServlet extends HttpServlet {
         }
     }
 
-    /** Lee el filtro de categoría; vacío significa todas. */
     private static Integer leerCategoria(HttpServletRequest peticion) {
         String valor = peticion.getParameter("categoriaId");
         if (valor == null || valor.isBlank()) {
@@ -140,7 +126,6 @@ public class BienApiServlet extends HttpServlet {
         }
     }
 
-    /** Lee y valida el cuerpo JSON: 415 si no es JSON, 400 si está mal formado o tiene datos inválidos. */
     private Bien leerBien(HttpServletRequest peticion) throws IOException {
         String tipo = peticion.getContentType();
         if (tipo == null || !tipo.toLowerCase().startsWith("application/json")) {
@@ -159,7 +144,6 @@ public class BienApiServlet extends HttpServlet {
         return resultado.bien();
     }
 
-    /** Devuelve el bien o responde 404 si no existe. */
     private static Bien exigir(Optional<Bien> bien, long id) {
         return bien.orElseThrow(() -> noEncontrado(id));
     }

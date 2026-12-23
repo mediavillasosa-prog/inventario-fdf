@@ -1,12 +1,9 @@
-# Compilación
 target/
 out/
 bin/
 build/
-# IDE
 .idea/
 *.iml
 .smarttomcat/
 .vscode/
-# Registros
 *.log

@@ -1,6 +1,6 @@
 HTTP/1.1 200 
 Content-Type: application/json;charset=UTF-8
 Content-Length: 240
-Date: Wed, 23 Dec 2026 01:35:51 GMT
+Date: Wed, 23 Dec 2026 03:02:08 GMT
 
 {"id":18,"codigo":"ALI-018","nombre":"Avena en hojuelas","categoriaId":1,"cantidad":25,"unidad":"Cajas","estado":"Nuevo","fecha":"2026-12-01","donante":"María Muñoz","correo":"maria@ejemplo.com","telefono":"0991234567","observaciones":""}

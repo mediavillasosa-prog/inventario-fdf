@@ -1,5 +1,3 @@
-// Autor: Jesus Yair Mediavilla Sosa
-// Fecha: 22/12/2026
 package ec.edu.uti.inventario.repositorio;
 
 import ec.edu.uti.inventario.modelo.Bien;
@@ -11,12 +9,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 
-/**
- * Almacén de bienes en memoria con una lista sincronizada.
- * Los datos se pierden al detener Tomcat; en la siguiente fase se reemplaza por MySQL.
- */
 public class RepositorioBienes {
-
     private static final List<Categoria> CATEGORIAS = List.of(
             new Categoria(1, "Alimentos"),
             new Categoria(2, "Vestimenta"),
@@ -29,20 +22,16 @@ public class RepositorioBienes {
     private final List<Bien> bienes = Collections.synchronizedList(new ArrayList<>());
     private long ultimoId = 0;
 
-    /** Instancia única que comparten todos los Servlets. */
     public static RepositorioBienes getInstancia() {
         return INSTANCIA;
     }
 
-    /** Categorías disponibles. */
     public static List<Categoria> categorias() {
         return CATEGORIAS;
     }
 
-    /** Lista filtrada; un filtro nulo o vacío no se aplica. */
     public List<Bien> listar(String texto, Integer categoriaId, String codigo) {
         String buscado = texto == null ? "" : texto.strip().toLowerCase(Locale.ROOT);
-        // Recorrer una synchronizedList exige bloquearla de forma explícita
         synchronized (bienes) {
             return bienes.stream()
                     .filter(b -> buscado.isEmpty()
@@ -54,19 +43,16 @@ public class RepositorioBienes {
         }
     }
 
-    /** Todos los bienes, sin filtros. */
     public List<Bien> listar() {
         return listar(null, null, null);
     }
 
-    /** Busca un bien por su id. */
     public Optional<Bien> buscar(long id) {
         synchronized (bienes) {
             return bienes.stream().filter(b -> b.getId() == id).findFirst();
         }
     }
 
-    /** Guarda un bien nuevo. Revisar el código y agregar ocurre en un solo bloqueo para evitar duplicados. */
     public Bien agregar(Bien bien) {
         synchronized (bienes) {
             verificarCodigo(bien.getCodigo(), 0);
@@ -76,7 +62,6 @@ public class RepositorioBienes {
         }
     }
 
-    /** Reemplaza un bien existente; devuelve vacío si el id no existe. */
     public Optional<Bien> actualizar(long id, Bien datos) {
         synchronized (bienes) {
             for (int i = 0; i < bienes.size(); i++) {
@@ -91,12 +76,10 @@ public class RepositorioBienes {
         }
     }
 
-    /** Elimina un bien; devuelve false si el id no existe. */
     public boolean eliminar(long id) {
         return bienes.removeIf(b -> b.getId() == id);
     }
 
-    /** Lanza una excepción si otro bien distinto de idPropio ya usa el código. */
     private void verificarCodigo(String codigo, long idPropio) {
         boolean repetido = bienes.stream()
                 .anyMatch(b -> b.getId() != idPropio && b.getCodigo().equalsIgnoreCase(codigo));
@@ -105,7 +88,6 @@ public class RepositorioBienes {
         }
     }
 
-    /** Carga los 16 bienes de db.json, el archivo de datos del Momento 1. */
     private static RepositorioBienes conDatosIniciales() {
         RepositorioBienes r = new RepositorioBienes();
         r.sembrar("ALI-001", "Arroz blanco", 1, 50, "Kilogramos", "Nuevo");
@@ -127,7 +109,6 @@ public class RepositorioBienes {
         return r;
     }
 
-    /** Agrega un bien inicial (sin datos de donante, igual que en el prototipo). */
     private void sembrar(String codigo, String nombre, int categoriaId, int cantidad, String unidad, String estado) {
         agregar(new Bien(0, codigo, nombre, categoriaId, cantidad, unidad, estado, null, null, null, null, null));
     }

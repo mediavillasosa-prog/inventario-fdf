@@ -1,5 +1,3 @@
-// Autor: Jesus Yair Mediavilla Sosa
-// Fecha: 22/12/2026
 package ec.edu.uti.inventario;
 
 import ec.edu.uti.inventario.servicio.ValidadorBien;
@@ -15,12 +13,9 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Pruebas de las reglas de validación: valores normales, límite y erróneos. */
 class ValidadorBienTest {
-
     private final ValidadorBien validador = new ValidadorBien();
 
-    /** Datos correctos que cada prueba modifica en un solo campo. */
     static Map<String, String> datosValidos() {
         return new HashMap<>(Map.of(
                 "codigo", "ALI-017", "nombre", "Piñas en almíbar", "categoriaId", "1", "cantidad", "15",
