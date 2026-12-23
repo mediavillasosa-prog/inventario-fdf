@@ -1,0 +1,244 @@
+/* Autor: Jesus Yair Mediavilla Sosa
+   Fecha: 06/12/2026
+   Estilos del sistema de inventario FDF: tema morado sobre Bootstrap 5 */
+
+:root {
+    --morado-900: #2e1065;
+    --morado-800: #4c1d95;
+    --morado-700: #6d28d9;
+    --morado-500: #8b5cf6;
+    --morado-300: #c4b5fd;
+    --morado-100: #ede9fe;
+    --morado-50: #f5f3ff;
+
+    /* Se cambia el color primario de Bootstrap por el morado */
+    --bs-primary: #6d28d9;
+    --bs-primary-rgb: 109, 40, 217;
+    --bs-link-color: #6d28d9;
+    --bs-link-hover-color: #4c1d95;
+    --bs-body-font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, var(--morado-50) 0%, #faf5ff 55%, #ffffff 100%) fixed;
+    color: #2b2340;
+}
+
+main {
+    flex: 1;
+}
+
+/* Enlace para saltar al contenido (accesibilidad con teclado) */
+.saltar-contenido {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 2000;
+    background: #fff;
+    color: var(--morado-800);
+    padding: .5rem 1rem;
+    border-radius: .5rem;
+    font-weight: 600;
+}
+.saltar-contenido:focus {
+    top: 1rem;
+}
+
+/* Barra de navegación */
+.barra {
+    background: linear-gradient(135deg, var(--morado-900) 0%, var(--morado-700) 65%, #a855f7 100%);
+    box-shadow: 0 4px 20px rgba(46, 16, 101, .35);
+}
+.barra .navbar-brand small {
+    display: block;
+    font-size: .7rem;
+    font-weight: 400;
+    opacity: .85;
+    line-height: 1;
+}
+.barra .nav-link {
+    color: rgba(255, 255, 255, .85);
+    font-weight: 500;
+    border-radius: 2rem;
+    padding: .45rem 1rem;
+    transition: background-color .2s, color .2s;
+}
+.barra .nav-link:hover,
+.barra .nav-link[aria-current="page"] {
+    color: #fff;
+    background-color: rgba(255, 255, 255, .18);
+}
+
+/* Portada de inicio */
+.portada {
+    background: linear-gradient(135deg, var(--morado-800) 0%, var(--morado-500) 100%);
+    color: #fff;
+    border-radius: 1.5rem;
+    box-shadow: 0 18px 40px rgba(76, 29, 149, .3);
+    position: relative;
+    overflow: hidden;
+}
+.portada::after {
+    content: "";
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .12);
+}
+
+/* Tarjetas */
+.tarjeta {
+    border: 0;
+    border-radius: 1.25rem;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(76, 29, 149, .1);
+}
+.tarjeta-enlace {
+    transition: transform .2s, box-shadow .2s;
+    text-decoration: none;
+    color: inherit;
+}
+.tarjeta-enlace:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(76, 29, 149, .22);
+    color: inherit;
+}
+.icono-circulo {
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    background: var(--morado-100);
+}
+
+/* Títulos */
+h1, h2 {
+    color: var(--morado-800);
+    font-weight: 700;
+}
+.portada h1 {
+    color: #fff;
+}
+
+/* Botones */
+.btn-primary {
+    --bs-btn-bg: var(--morado-700);
+    --bs-btn-border-color: var(--morado-700);
+    --bs-btn-hover-bg: var(--morado-800);
+    --bs-btn-hover-border-color: var(--morado-800);
+    --bs-btn-active-bg: var(--morado-900);
+    --bs-btn-active-border-color: var(--morado-900);
+    --bs-btn-disabled-bg: var(--morado-700);
+    --bs-btn-disabled-border-color: var(--morado-700);
+    --bs-btn-focus-shadow-rgb: 139, 92, 246;
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--morado-700);
+    --bs-btn-border-color: var(--morado-700);
+    --bs-btn-hover-bg: var(--morado-700);
+    --bs-btn-hover-border-color: var(--morado-700);
+    --bs-btn-active-bg: var(--morado-800);
+    --bs-btn-active-border-color: var(--morado-800);
+}
+.btn {
+    border-radius: .75rem;
+    font-weight: 600;
+}
+
+/* Formularios */
+.form-label,
+legend {
+    font-weight: 600;
+}
+legend {
+    color: var(--morado-800);
+    font-size: 1.15rem;
+    padding-bottom: .5rem;
+    border-bottom: 2px solid var(--morado-100);
+    margin-bottom: 1rem;
+}
+.form-control,
+.form-select {
+    border-radius: .75rem;
+    border-color: var(--morado-300);
+}
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--morado-500);
+    box-shadow: 0 0 0 .25rem rgba(139, 92, 246, .3);
+}
+.form-check-input:checked {
+    background-color: var(--morado-700);
+    border-color: var(--morado-700);
+}
+.form-check-input:focus {
+    border-color: var(--morado-500);
+    box-shadow: 0 0 0 .25rem rgba(139, 92, 246, .3);
+}
+
+/* Tabla de inventario */
+.tabla-fdf caption {
+    caption-side: top;
+    color: var(--morado-800);
+    font-weight: 600;
+}
+.tabla-fdf thead {
+    --bs-table-bg: var(--morado-800);
+    --bs-table-color: #fff;
+}
+.tabla-fdf tfoot {
+    --bs-table-bg: var(--morado-100);
+    --bs-table-color: var(--morado-900);
+    font-weight: 600;
+}
+.tabla-fdf {
+    --bs-table-hover-bg: var(--morado-50);
+}
+
+/* El código del bien no se parte en dos líneas en pantallas pequeñas */
+.tabla-fdf tbody td:first-child {
+    white-space: nowrap;
+}
+
+/* Cargando y mensajes de estado */
+.spinner-border {
+    color: var(--morado-700);
+}
+.estado-caja {
+    border-radius: 1rem;
+}
+
+/* Pie de página */
+.pie {
+    background: linear-gradient(135deg, var(--morado-900), var(--morado-800));
+    color: #fff;
+}
+
+/* Foco visible con teclado (accesibilidad) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #f2b705;
+    outline-offset: 2px;
+}
+
+/* Pantallas pequeñas */
+@media (max-width: 575.98px) {
+    .portada {
+        border-radius: 1rem;
+    }
+    .tabla-fdf {
+        font-size: .9rem;
+    }
+}

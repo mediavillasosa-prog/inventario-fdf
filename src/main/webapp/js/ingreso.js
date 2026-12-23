@@ -1,0 +1,93 @@
+// Autor: Jesus Yair Mediavilla Sosa
+// Fecha: 06/12/2026
+// Archivo: ingreso.js -> envía el formulario con fetch (POST) y confirma con un toast, sin recargar
+
+const formulario = document.getElementById("formulario-ingreso");
+const botonGuardar = document.getElementById("boton-guardar");
+const selectCategoria = document.getElementById("categoria");
+const campoCodigo = document.getElementById("codigo");
+const campoNombre = document.getElementById("nombre");
+const campoDonante = document.getElementById("donante");
+
+// Llena el select de categorías con los datos de la API
+async function cargarCategorias() {
+    try {
+        const categorias = await listar("categorias");
+        for (const categoria of categorias) {
+            selectCategoria.appendChild(new Option(categoria.nombre, categoria.id));
+        }
+    } catch (error) {
+        botonGuardar.disabled = true; // sin categorías no se puede guardar
+        mostrarToast(error.message, "danger");
+    }
+}
+
+// La fecha de recepción no puede ser futura
+function limitarFecha() {
+    const hoy = new Date();
+    const mes = String(hoy.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoy.getDate()).padStart(2, "0");
+    document.getElementById("fecha").max = hoy.getFullYear() + "-" + mes + "-" + dia;
+}
+
+// El navegador acepta "   " (solo espacios) como texto válido; aquí se rechaza
+function validarTexto(campo, minimo, mensaje) {
+    campo.setCustomValidity(campo.value.trim().length >= minimo ? "" : mensaje);
+}
+
+// El código se escribe siempre en mayúsculas (formato AAA-000)
+campoCodigo.addEventListener("input", () => {
+    campoCodigo.value = campoCodigo.value.toUpperCase();
+});
+campoNombre.addEventListener("input", () => validarTexto(campoNombre, 3, "El nombre debe tener al menos 3 letras."));
+campoDonante.addEventListener("input", () => validarTexto(campoDonante, 3, "El donante debe tener al menos 3 letras."));
+
+// Al enviar: se valida, se guarda con POST y NO se recarga la página
+formulario.addEventListener("submit", async (evento) => {
+    evento.preventDefault(); // evita que el navegador recargue la página
+
+    validarTexto(campoNombre, 3, "El nombre debe tener al menos 3 letras.");
+    validarTexto(campoDonante, 3, "El donante debe tener al menos 3 letras.");
+    formulario.classList.add("was-validated");
+    if (!formulario.checkValidity()) {
+        formulario.reportValidity();
+        return;
+    }
+
+    const codigo = campoCodigo.value.trim();
+    const nuevoBien = {
+        codigo: codigo,
+        nombre: campoNombre.value.trim(),
+        categoriaId: Number(selectCategoria.value),
+        cantidad: Number(document.getElementById("cantidad").value),
+        unidad: document.getElementById("unidad").value,
+        fecha: document.getElementById("fecha").value,
+        estado: formulario.elements["estado"].value,
+        donante: campoDonante.value.trim(),
+        correo: document.getElementById("correo").value.trim(),
+        telefono: document.getElementById("telefono").value,
+        observaciones: document.getElementById("observaciones").value.trim()
+    };
+
+    botonGuardar.disabled = true; // evita guardar dos veces por doble clic
+    try {
+        if (await existeCodigo(codigo)) {
+            mostrarToast("El código " + codigo + " ya existe en el inventario.", "danger");
+        } else {
+            await crear(nuevoBien);
+            formulario.reset();
+            formulario.classList.remove("was-validated");
+            mostrarToast("Registro guardado correctamente", "success");
+        }
+    } catch (error) {
+        mostrarToast("No se pudo guardar el registro. " + error.message, "danger");
+    } finally {
+        botonGuardar.disabled = false;
+    }
+});
+
+// Al limpiar el formulario se quitan los marcadores de validación
+formulario.addEventListener("reset", () => formulario.classList.remove("was-validated"));
+
+limitarFecha();
+cargarCategorias();
