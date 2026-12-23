@@ -1,0 +1,6 @@
+HTTP/1.1 409 
+Content-Type: application/json;charset=UTF-8
+Content-Length: 73
+Date: Wed, 23 Dec 2026 01:35:51 GMT
+
+{"estado":409,"mensaje":"El código ALI-001 ya existe en el inventario."}

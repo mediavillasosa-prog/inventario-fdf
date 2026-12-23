@@ -1,0 +1,7 @@
+HTTP/1.1 201 
+Location: /inventario/api/bienes/19
+Content-Type: application/json;charset=UTF-8
+Content-Length: 233
+Date: Wed, 23 Dec 2026 01:35:50 GMT
+
+{"id":19,"codigo":"ALI-019","nombre":"Lentejas","categoriaId":1,"cantidad":1000,"unidad":"Cajas","estado":"Nuevo","fecha":"2026-12-22","donante":"María Muñoz","correo":"maria@ejemplo.com","telefono":"0991234567","observaciones":""}

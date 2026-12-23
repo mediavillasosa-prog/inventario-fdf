@@ -1,0 +1,6 @@
+22-Dec-2026 20:33:59.845 INFO [http-nio-8080-exec-3] ec.edu.uti.inventario.web.CicloServlet.init [CicloServlet] init: instancia creada el 22/12/2026 20:33:59
+22-Dec-2026 20:33:59.849 INFO [http-nio-8080-exec-3] ec.edu.uti.inventario.web.CicloServlet.doGet [CicloServlet] doGet: petición 1 en el hilo http-nio-8080-exec-3
+22-Dec-2026 20:33:59.895 INFO [http-nio-8080-exec-2] ec.edu.uti.inventario.web.CicloServlet.doGet [CicloServlet] doGet: petición 2 en el hilo http-nio-8080-exec-2
+22-Dec-2026 20:33:59.939 INFO [http-nio-8080-exec-4] ec.edu.uti.inventario.web.CicloServlet.doGet [CicloServlet] doGet: petición 3 en el hilo http-nio-8080-exec-4
+22-Dec-2026 20:34:25.087 INFO [http-nio-8080-exec-2] ec.edu.uti.inventario.web.CicloServlet.doGet [CicloServlet] doGet: petición 4 en el hilo http-nio-8080-exec-2
+22-Dec-2026 20:34:31.042 INFO [main] ec.edu.uti.inventario.web.CicloServlet.destroy [CicloServlet] destroy: se atendieron 4 peticiones

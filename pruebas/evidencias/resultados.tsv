@@ -1,0 +1,24 @@
+N	Tipo	Caso	Esperado	Obtenido	Resultado
+01	Normal	Saludo con tildes y eñe	200	200	CUMPLE
+02	Límite	Saludo con nombre de 60 caracteres	200	200	CUMPLE
+03	Error	Saludo con nombre de 61 caracteres	400	400	CUMPLE
+04	Error	Saludo con etiqueta script: se escapa	200	200	CUMPLE
+05	Normal	Resumen de existencias en JSON	200	200	CUMPLE
+06	Normal	Formulario válido: redirige (PRG)	303	303	CUMPLE
+07	Normal	El bien registrado conserva la eñe	200	200	CUMPLE
+08	Error	Formulario sin datos	400	400	CUMPLE
+09	Error	Formulario con código repetido	409	409	CUMPLE
+10	Límite	API: cantidad mínima 1	201	201	CUMPLE
+11	Límite	API: cantidad máxima 1000 y fecha de hoy	201	201	CUMPLE
+12	Error	API: cantidad 1001	400	400	CUMPLE
+13	Error	API: cantidad 0	400	400	CUMPLE
+14	Error	API: fecha de mañana	400	400	CUMPLE
+15	Error	API: código repetido	409	409	CUMPLE
+16	Error	API: JSON mal formado	400	400	CUMPLE
+17	Error	API: contenido que no es JSON	415	415	CUMPLE
+18	Normal	API: actualizar un bien	200	200	CUMPLE
+19	Normal	API: eliminar un bien	204	204	CUMPLE
+20	Error	API: consultar el bien eliminado	404	404	CUMPLE
+21	Error	API: id que no es número	400	400	CUMPLE
+22	Error	Página inexistente: 404 sin traza	404	404	CUMPLE
+23	Error	Fallo interno: 500 sin traza	500	500	CUMPLE

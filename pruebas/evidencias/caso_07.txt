@@ -1,0 +1,6 @@
+HTTP/1.1 200 
+Content-Type: application/json;charset=UTF-8
+Content-Length: 241
+Date: Wed, 23 Dec 2026 01:35:48 GMT
+
+{"id":17,"codigo":"ALI-017","nombre":"Piñas en almíbar","categoriaId":1,"cantidad":15,"unidad":"Cajas","estado":"Nuevo","fecha":"2026-12-01","donante":"María Muñoz","correo":"maria@ejemplo.com","telefono":"0991234567","observaciones":""}
